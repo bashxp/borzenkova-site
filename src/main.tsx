@@ -7,6 +7,7 @@ import {impostorPost} from './impostorPost';
 import {spotlightPost} from './spotlightPost';
 import {ikeaRelationshipsPost} from './ikeaRelationshipsPost';
 import {confirmationBiasPost} from './confirmationBiasPost';
+import {planningFallacyPost} from './planningFallacyPost';
 import {hedonicAdaptationPost} from './hedonicAdaptationPost';
 
 const asset=(name:string)=>`${import.meta.env.BASE_URL}assets/${name}`;
@@ -87,8 +88,9 @@ const psychologistLegalSituations=[
  {title:'Реклама и экспертный контент',text:'Проверка формулировок, обещаний результата и границ между психологической и медицинской помощью.'}
 ];
 
-type BlogPost = {slug:string;tag:string;title:string;lead:string;read:string;body:string[];sections?:ArticleSection[];cover?:boolean|'impostor'|'spotlight'|'ikea'|'confirmation'|'hedonic';ctaTitle?:string};
+type BlogPost = {slug:string;tag:string;title:string;lead:string;read:string;body:string[];sections?:ArticleSection[];cover?:boolean|'impostor'|'spotlight'|'ikea'|'confirmation'|'hedonic'|'planning';ctaTitle?:string};
 const posts:BlogPost[]=[
+ planningFallacyPost,
  hedonicAdaptationPost,
  confirmationBiasPost,
  ikeaRelationshipsPost,
@@ -148,6 +150,7 @@ function Home(){return <><div id="top"/><section className="hero"><Header/><div 
 </main><footer><Logo/><a href="#documents">Документы</a><span>© 2026</span></footer></>}
 
 function PostCover({post,compact=false}:{post:BlogPost;compact?:boolean}){
+ if(post.cover==='planning') return <img className={`articleImageCover${compact?' articleImageCoverCompact':''}`} src={asset('planning-fallacy-cover.webp')} alt="Первого откроемся?" width={1600} height={900} loading={compact?'lazy':'eager'}/>;
  if(post.cover==='hedonic') return <img className={`articleImageCover${compact?' articleImageCoverCompact':''}`} src={asset('hedonic-adaptation-cover.webp')} alt="Помните свою первую машину?" width={1600} height={900} loading={compact?'lazy':'eager'}/>;
  if(post.cover==='confirmation') return <img className={`articleImageCover${compact?' articleImageCoverCompact':''}`} src={asset('confirmation-bias-cover.webp')} alt="Вам нужен честный ответ. Или согласие?" width={1600} height={900} loading={compact?'lazy':'eager'}/>;
  if(post.cover==='ikea') return <img className={`articleImageCover${compact?' articleImageCoverCompact':''}`} src={asset('ikea-relationships-cover.webp')} alt="Я столько вложила. Как теперь уйти?" width={1600} height={900} loading={compact?'lazy':'eager'}/>;
