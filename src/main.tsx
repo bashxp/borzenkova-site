@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ArrowRight, Menu, X, ChevronRight, Send, ShieldCheck, Scale, Users, Brain, BriefcaseBusiness, MapPin, Mail} from 'lucide-react';
+import {ArrowRight, Menu, X, ChevronRight, Send, Phone, ShieldCheck, Scale, Users, Brain, BriefcaseBusiness, MapPin, Mail} from 'lucide-react';
 import './styles.css';
 import {firstMeetingPost, type ArticleSection} from './firstMeetingPost';
 import {impostorPost} from './impostorPost';
@@ -110,6 +110,23 @@ const newYearOfferEnd = Date.parse('2027-02-01T00:00:00+08:00');
 const singleSession = {regular: 4000, discounted: 3000};
 const sessionInTen = {regular: 3500, discounted: 2500};
 
+function HolidayLights(){
+  return <svg className="offerLights" viewBox="0 0 200 24" aria-hidden="true" focusable="false">
+    <path d="M0 1 Q50 19 100 3 Q150 19 200 1" fill="none" stroke="#c9b991" strokeWidth="1.2"/>
+    {[
+      [12, 5, -18, '#ffd274'], [30, 9, -8, '#fb947a'], [50, 10.5, 5, '#ffe5ac'],
+      [70, 9.5, 12, '#a7ded9'], [90, 6, 18, '#ffd274'], [110, 6, -18, '#fb947a'],
+      [130, 9.5, -12, '#ffe5ac'], [150, 10.5, -5, '#a7ded9'], [170, 9, 8, '#ffd274'],
+      [188, 5, 18, '#fb947a']
+    ].map(([x, y, angle, color]) => <g key={x} transform={`translate(${x} ${y}) rotate(${angle})`} fill={String(color)}>
+      <circle cy="6" r="6" opacity=".14"/>
+      <path d="M-1.5 0h3v3h-3z" fill="#c9b991"/>
+      <ellipse cy="6" rx="2.8" ry="3.8"/>
+      <circle cx="-.8" cy="5" r=".9" fill="#fff"/>
+    </g>)}
+  </svg>;
+}
+
 function PersonalPricing(){
   const [onSale, setOnSale] = useState(() => Date.now() < newYearOfferEnd);
   useEffect(() => {
@@ -136,7 +153,10 @@ function PersonalPricing(){
 
   return <article className="pricingCard pricingPersonal">
     <h3>Личные вопросы</h3>
-    {onSale && <p className="pricingOffer"><strong>Новогодняя скидка</strong> <span>до <time dateTime="2027-01-31">31 января</time> включительно</span></p>}
+    {onSale && <p className="pricingOffer">
+      <strong><HolidayLights/>Новогодняя скидка</strong>{' '}
+      <span>до <time dateTime="2027-01-31">31 января 2027 года</time> включительно</span>
+    </p>}
     <dl className="pricingOptions">
       <div>
         <dt>Одна сессия</dt>
@@ -193,7 +213,13 @@ function Home(){return <><div id="top"/><section className="hero"><Header/><div 
 <section className="documents" id="documents"><div className="sectionHead"><p className="eyebrow light">ДОКУМЕНТЫ</p><h2>Всё важное —<br/><em>до первой встречи</em></h2></div><div className="documentGrid"><article><Scale size={28}/><h3>Договор об оказании услуг</h3><p>Предмет работы, формат встреч, стоимость, порядок оплаты, отмены и прекращения работы.</p><span>Направляется после записи на встречу</span></article><article><ShieldCheck size={28}/><h3>Согласие на обработку данных</h3><p>Какие сведения нужны для записи, для чего они используются и как защищаются.</p><span>Направляется после записи на встречу</span></article><article><Brain size={28}/><h3>Информированное согласие</h3><p>Возможности и границы психологического консультирования, права клиента и порядок взаимодействия.</p><span>Направляется после записи на встречу</span></article></div></section>
 <section className="blog" id="blog"><div className="sectionHead"><p className="eyebrow">ЛИЧНЫЙ БЛОГ ПСИХОЛОГА</p><h2>Психология:<br/><em>великая и ужасная</em></h2><p>О том, как внутренние переживания человека становятся решениями, меняют систему отношений и иногда приводят к правовым последствиям.</p></div><div className="postGrid">{posts.map(p=><a className="post" href={`#/blog/${p.slug}`} key={p.slug}>{p.cover&&<PostCover post={p} compact/>}<span>{p.tag}</span><h3>{p.title}</h3><p>{p.lead}</p><small>{p.read} <ArrowRight size={15}/></small></a>)}</div></section>
 <section className="socials" id="socials"><div className="sectionHead"><p className="eyebrow">ОСТАВАЙТЕСЬ НА СВЯЗИ</p><h2>Больше мыслей и разговоров<br/><em>в моих каналах.</em></h2><p>Выберите удобную площадку — короткие видео, заметки и материалы о сложных решениях.</p></div><div className="socialGrid"><a href="https://www.instagram.com/olgaborzenkovapsy/" target="_blank" rel="noreferrer"><span className="socialMark">IG</span><span>Instagram</span><ArrowRight size={17}/></a><a href="https://max.ru/join/nt1En70ad4uq4RO3Rh2e1HK0SFfUoISLDRxKTrJoL-A" target="_blank" rel="noreferrer"><span className="socialMark">M</span><span>MAX канал</span><ArrowRight size={17}/></a><a href="https://t.me/tochkayasno" target="_blank" rel="noreferrer"><span className="socialMark">TG</span><span>Telegram канал</span><ArrowRight size={17}/></a><a href="https://m.tenchat.ru/u/lo5xce9o" target="_blank" rel="noreferrer"><span className="socialMark">T</span><span>TenChat</span><ArrowRight size={17}/></a><a href="https://youtube.com/channel/UC2ZPOXNBx7PzwgtqHkazaRg?si=ESOn5pOVVXnTy_wx" target="_blank" rel="noreferrer"><span className="socialMark">YT</span><span>YouTube</span><ArrowRight size={17}/></a></div></section>
-<section className="contact" id="contact"><div className="contactIntro"><p className="eyebrow light">ПЕРВЫЙ ШАГ</p><h2>Записаться<br/>на встречу.</h2><p>Коротко опишите ситуацию. На встрече мы рассмотрим её в трёх измерениях: человек, система и право — и определим понятный следующий шаг.</p></div><a className="button ivory" href="https://t.me/Olga_Sergeevna_Borzenkova" target="_blank" rel="noreferrer"><Send size={18}/>Записаться на встречу</a></section>
+<section className="contact" id="contact">
+  <div className="contactIntro"><p className="eyebrow light">ПЕРВЫЙ ШАГ</p><h2>Записаться<br/>на встречу.</h2><p>Напишите мне или позвоните и коротко опишите ситуацию. На встрече мы рассмотрим её в трёх измерениях: человек, система и право — и определим понятный следующий шаг.</p></div>
+  <div className="contactActions">
+    <a className="button ivory" href="https://t.me/Olga_Sergeevna_Borzenkova" target="_blank" rel="noreferrer"><Send size={18} aria-hidden="true"/>Написать в Telegram</a>
+    <a className="button ivory" href="tel:+79041263002"><Phone size={18} aria-hidden="true"/>Позвонить <span>8 (904) 126-30-02</span></a>
+  </div>
+</section>
 <section className="office" id="office"><div className="officeTitle"><p className="eyebrow">ЛИЧНАЯ ВСТРЕЧА</p><h2>Пространство для<br/><em>важного разговора.</em></h2><p>г. Иркутск, ул. Горная, 24<br/>бизнес-центр «Зеркальный», 8 этаж, офис 804</p><img className="officePhoto" src={asset('olga-office.webp')} alt="Ольга Борзенкова у офиса"/></div><div className="officeMap"><MapPin size={34}/><h3>Как меня найти</h3><p>Постройте маршрут в удобном приложении.</p><div><a href="https://yandex.ru/maps/?text=%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D0%BE%D1%80%D0%BD%D0%B0%D1%8F%2C%2024" target="_blank" rel="noreferrer">Открыть в Яндекс Картах <ArrowRight size={16}/></a><a href="https://2gis.ru/irkutsk/search/%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D0%BE%D1%80%D0%BD%D0%B0%D1%8F%2024" target="_blank" rel="noreferrer">Открыть в 2ГИС <ArrowRight size={16}/></a></div></div></section>
 </main><footer><Logo/><a href="#documents">Документы</a><span>© 2026</span></footer></>}
 
