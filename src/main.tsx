@@ -105,6 +105,53 @@ const products=[
  {kicker:'ОСНОВНОЙ B2B-ПРОДУКТ',title:'Передача без потери',price:'Диагностика · пилот 120 000 ₽',text:'Карта полномочий, риски перехода, правила эскалации и дорожная карта передачи управления на 30/60/90 дней.'}
 ];
 
+// Полночь 1 февраля по иркутскому времени.
+const newYearOfferEnd = Date.parse('2027-02-01T00:00:00+08:00');
+const singleSession = {regular: 4000, discounted: 3000};
+const sessionInTen = {regular: 3500, discounted: 2500};
+
+function PersonalPricing(){
+  const [onSale, setOnSale] = useState(() => Date.now() < newYearOfferEnd);
+  useEffect(() => {
+    if (!onSale) return;
+    let timer: number;
+    function checkEnd(){
+      const remaining = newYearOfferEnd - Date.now();
+      if (remaining <= 0) {
+        setOnSale(false);
+        return;
+      }
+      // Период акции длиннее максимального интервала одного таймера браузера.
+      timer = window.setTimeout(checkEnd, Math.min(remaining, 86400000));
+    }
+    checkEnd();
+    return () => window.clearTimeout(timer);
+  }, [onSale]);
+
+  function price({regular, discounted}: typeof singleSession, count = 1){
+    const rubles = (amount: number) => (amount * count).toLocaleString('ru-RU') + '\u00a0₽';
+    if (!onSale) return rubles(regular);
+    return <><del aria-label={`Прежняя цена ${rubles(regular)}`}>{rubles(regular)}</del> {rubles(discounted)}</>;
+  }
+
+  return <article className="pricingCard pricingPersonal">
+    <h3>Личные вопросы</h3>
+    {onSale && <p className="pricingOffer"><strong>Новогодняя скидка</strong> <span>до <time dateTime="2027-01-31">31 января</time> включительно</span></p>}
+    <dl className="pricingOptions">
+      <div>
+        <dt>Одна сессия</dt>
+        <dd>{price(singleSession)}</dd>
+      </div>
+      <div>
+        <dt>При бронировании 10 сессий</dt>
+        <dd>{price(sessionInTen)} <span>за сессию</span></dd>
+        <dd className="pricingNote">{price(sessionInTen, 10)} за 10 сессий</dd>
+      </div>
+    </dl>
+    <a className="pricingCta" href="#contact">Записаться на встречу <ArrowRight size={17}/></a>
+  </article>
+}
+
 function Logo(){return <a className="logo" href="#top"><span>ОЛЬГА</span><small>БОРЗЕНКОВА</small></a>}
 function Header(){const [open,setOpen]=useState(false);return <header><div className="headerBrand"><Logo/><span className="headerRole">Кризисный консультант с высшим юридическим и психологическим образованием<span className="headerFormat">Очно в Иркутске · Онлайн из любой точки мира</span></span></div><button className="menuButton" aria-label="Меню" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><nav className={open?'open':''} onClick={()=>setOpen(false)}><a href="#socials">Социальные сети</a><a className="navCta" href="#contact">Записаться на встречу</a><a className="navPrice" href="#pricing">Стоимость</a><a href="#documents">Документы</a><a href="#office">Адрес</a></nav></header>}
 
@@ -117,6 +164,7 @@ function Home(){return <><div id="top"/><section className="hero"><Header/><div 
 <div className="aboutFact"><h3>Высшее образование</h3><p>Иркутский государственный университет, юридический институт.</p><p>Иркутский государственный университет, факультет психологии.</p></div>
 <div className="aboutFact"><h3>Магистратура</h3><p>Иркутский государственный медицинский университет<br/>Консультативная психология и психотерапия</p></div>
 <div className="aboutFact"><h3>Аспирантура</h3><p>Байкальский государственный университет<br/>Кафедра уголовного права и криминологии</p></div>
+<div className="aboutFact"><h3>EMDR-терапевт</h3><p>Член Национальной ассоциации EMDR России.</p></div>
 <div className="aboutFact"><h3>22 года — в корпоративном праве и адвокатуре.</h3></div>
 <div className="aboutFact"><h3>Аттестованный специалист по управлению персоналом и кадровой работе.</h3></div>
 <div className="aboutFact"><p><strong>Консалтинг и инхаус крупного бизнеса</strong> — нефтяные компании, строительные холдинги, университеты, собственники и руководители.</p></div>
@@ -138,7 +186,7 @@ function Home(){return <><div id="top"/><section className="hero"><Header/><div 
 <section className="pricing" id="pricing">
 <div className="sectionHead"><p className="eyebrow">СТОИМОСТЬ УСЛУГ</p><h2>Форматы и стоимость</h2></div>
 <div className="pricingGrid">
-<article className="pricingCard pricingPersonal"><h3>Личные вопросы</h3><dl className="pricingOptions"><div><dt>Одна сессия</dt><dd>4 000 ₽</dd></div><div><dt>При бронировании 10 сессий</dt><dd>3 500 ₽ <span>за сессию</span></dd><dd className="pricingNote">35 000 ₽ за 10 сессий</dd></div></dl><a className="pricingCta" href="#contact">Записаться на встречу <ArrowRight size={17}/></a></article>
+<PersonalPricing/>
 <article className="pricingCard pricingLegal"><h3>Юрист для психологов</h3><dl className="pricingOptions"><div><dt>Консультация</dt><dd>5 000 ₽</dd></div><div><dt>Пакет документов</dt><dd>20 000 ₽</dd></div></dl><a className="pricingCta" href="#contact">Обсудить задачу <ArrowRight size={17}/></a></article>
 <article className="pricingCard pricingBusiness"><h3>Бизнес</h3><p className="pricingDetails">Пять направлений работы — выберите блок, чтобы посмотреть стоимость услуг. Окончательная стоимость проектов определяется после обсуждения задачи, числа участников и объёма работы.</p><div className="businessServices">{businessServiceGroups.map((group,i)=><details className="businessServiceGroup" key={group.title}><summary><span className="businessGroupNumber">0{i+1}</span><span className="businessGroupTitle">{group.title}</span><span className="businessGroupCount">{group.services.length} услуг</span><ChevronRight className="businessGroupChevron" size={24}/></summary><div className="businessGroupContent"><dl className="businessPriceList">{group.services.map(service=><div key={service.title}><dt>{service.title}{service.title==='Ассессмент-центр'&&' (оценка рабочих и управленческих компетенций с помощью деловых заданий, моделирования рабочих ситуаций и наблюдения экспертов)'}</dt><dd>{service.price}</dd></div>)}</dl><p className="businessPriceNote">{businessPricingNotes[i]}</p><a className="businessGroupCta" href="#contact">Обсудить задачу<ArrowRight size={18}/></a></div></details>)}</div></article>
 </div></section>

@@ -188,6 +188,17 @@ footer{grid-template-columns:1fr auto}
 .pricingOptions dd{font-size:36px;font-weight:700;line-height:1.15;margin:0}
 .pricingOptions dd>span{font-size:16px;font-weight:400;white-space:nowrap}
 .pricingOptions .pricingNote{font-size:15px;font-weight:400;line-height:1.4;margin-top:8px}
+.pricingPersonal h3:has(+ .pricingOffer){min-height:0;margin-bottom:14px}
+.pricingOffer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 20px;font-size:15px;line-height:1.35}
+.pricingOffer strong{background:var(--petrol);color:var(--ivory);border-radius:20px;padding:6px 13px}
+.pricingOffer time{white-space:nowrap}
+.pricingPersonal del{display:inline-block;color:#53686b;font-size:19px;font-weight:400;text-decoration-color:#9d4d35;text-decoration-thickness:2px;margin-right:5px}
+.pricingPersonal .pricingNote del{font-size:inherit;margin-right:2px}
+@media(max-width:359px){
+  .pricingPersonal .pricingOffer + .pricingOptions dd:not(.pricingNote){font-size:26px}
+  .pricingPersonal .pricingOptions dd:not(.pricingNote) del{font-size:16px;margin-right:0}
+  .pricingPersonal .pricingOffer + .pricingOptions dd>span{font-size:14px}
+}
 .pricingDetails{font-size:16px;line-height:1.5;margin:0 0 24px}
 .pricingCta{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid currentColor;padding-top:18px;margin-top:auto;font-size:15px;font-weight:700}
 .pricingCta svg{flex-shrink:0}
