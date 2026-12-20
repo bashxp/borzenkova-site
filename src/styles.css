@@ -271,6 +271,120 @@ nav a.navPrice:focus-visible{outline:2px solid currentColor;outline-offset:3px}
   .lawForPsychologists .servicePhotoBackground .sectionInsetPhoto{object-position:center top}
 }
 
+/* Новогодний подарочный сертификат */
+.giftAnnouncement{
+  display:flex;align-items:center;justify-content:center;gap:15px;min-height:52px;
+  padding:9px 20px;background:var(--petrol);color:var(--ivory);font-size:18px;
+  border-bottom:1px solid rgba(222,178,132,.48);line-height:1.2;text-align:center
+}
+.giftAnnouncement>span{font-weight:700}
+.giftAnnouncement span span{margin-left:12px;padding-left:15px;border-left:1px solid #c89975;font-weight:400}
+.giftAnnouncement svg{color:#edc49b;flex-shrink:0}
+.giftAnnouncement:hover{background:#254b49}
+.giftAnnouncement:focus-visible{outline:2px solid var(--ivory);outline-offset:-5px}
+.giftAnnouncement + .hero{min-height:calc(100svh - 52px)}
+.giftCertificate{
+  position:relative;isolation:isolate;overflow:hidden;color:var(--petrol);background:var(--ivory);
+  padding:clamp(60px,5.7vw,105px) max(5.5vw, (100vw - 1500px) / 2);border-bottom:1px solid var(--sand)
+}
+.giftImage{
+  position:absolute;z-index:-1;inset:0 0 0 auto;width:51%;height:100%;object-fit:cover;
+  object-position:48% center;mask-image:linear-gradient(to right,transparent,#000 18%)
+}
+.giftCopy{width:50%;max-width:720px}
+.giftLabel{
+  display:flex;align-items:center;gap:11px;margin-bottom:22px;color:#8a462e;
+  font:600 clamp(10px,.81vw,13px)/1.45 Onest,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase
+}
+.giftLabel::before{
+  content:"";flex:none;width:26px;height:26px;background:var(--copper);
+  clip-path:polygon(50% 0,54% 39%,83% 17%,61% 46%,100% 50%,61% 54%,83% 83%,54% 61%,50% 100%,46% 61%,17% 83%,39% 54%,0 50%,39% 46%,17% 17%,46% 39%)
+}
+.giftCertificate h2{font-size:min(3.65vw,59px);line-height:1.06;font-weight:400;letter-spacing:-.035em;margin-bottom:28px;text-wrap:balance}
+.giftCertificate h2 em{color:#9b5139;font-weight:400;font-style:italic}
+.giftStory{max-width:min(95%,615px);font-size:clamp(18px,1.36vw,22px);line-height:1.45;color:var(--graphite);text-wrap:pretty}
+.giftStory p{margin:0 0 12px}
+.giftStory blockquote{
+  font-size:1.19em;line-height:1.28;color:var(--petrol);font-style:italic;
+  margin:19px 0 21px;border-left:2px solid var(--copper);padding:3px 0 3px 18px
+}
+.giftOffer{
+  width:min(95%,615px);margin-top:27px;border-top:1px solid #ceb9a7;padding-top:21px;
+  display:flex;gap:16px clamp(22px,3vw,58px);flex-wrap:wrap;align-items:center
+}
+.giftPrice{white-space:nowrap;line-height:1.1}
+.giftPrice span{display:block;font-size:17px;margin-bottom:6px}
+.giftPrice del{font-size:20px;text-decoration-color:var(--copper);color:#645d53;margin-right:10px}
+.giftPrice strong{font-size:clamp(32px,2.6vw,42px);font-weight:400;letter-spacing:-.025em}
+.giftOffer .button{background:var(--petrol);color:var(--ivory);font-size:16px;justify-content:center;margin:0;min-height:54px;gap:12px;border:0;cursor:pointer}
+.giftOffer .button:hover{background:#2b5554}
+.giftCertificate :is(a,button,summary):focus-visible{outline:2px solid var(--petrol);outline-offset:3px}
+html:has(.giftDialog[open]){overflow:hidden}
+.giftDialog{
+  width:min(500px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 32px);
+  border:0;border-radius:26px;background:var(--ivory);color:var(--petrol);
+  padding:0;box-shadow:0 20px 90px #0a24276b;overscroll-behavior:contain
+}
+.giftDialog::backdrop{background:rgba(13,38,40,.66);backdrop-filter:blur(4px)}
+.giftPanel{padding:32px 36px 28px}
+.giftClose{
+  position:absolute;right:14px;top:14px;width:44px;height:44px;display:grid;place-items:center;
+  background:transparent;border:0;border-radius:50%;color:inherit;cursor:pointer
+}
+.giftClose:hover,.giftDialog .maxBooking summary:hover{background:#ebe2d6}
+.giftPanel .giftLabel{margin:0 34px 14px 0;font-size:11px;letter-spacing:.09em}
+.giftPanel h3{margin:0 0 12px;font-size:clamp(28px,6.8vw,38px);letter-spacing:-.03em;font-weight:400;line-height:1.06}
+#orderIntro,.giftMessage p{margin:0;font-size:18px;line-height:1.4;text-wrap:pretty}
+.giftMessage{margin:20px 0;padding:15px 18px 5px;border-left:2px solid var(--copper);background:#fffcf7}
+.giftMessage p{font-style:italic;user-select:all;-webkit-user-select:all}
+.giftMessage button{display:inline-flex;align-items:center;gap:8px;background:transparent;border:none;min-height:44px;padding:0;cursor:pointer;font-size:15px;font-weight:700;color:var(--petrol)}
+.giftMessage button:hover{text-decoration:underline}
+.giftMessage p[role=status]{font-size:15px;margin-bottom:8px}
+.giftDialog .button{display:flex;align-items:center;gap:12px;min-height:52px;margin:0;font-size:16px;padding:14px 20px}
+.giftTelegram{background:var(--petrol);color:var(--ivory)}
+.giftTelegram:hover{background:#2b5554}
+.giftTelegram svg:last-child{margin-left:auto}
+.giftDialog .maxBooking{border:1px solid var(--sage);margin-top:10px}
+.giftHint{font-size:15px;line-height:1.35;color:#4c5d59;margin:16px 0 0;text-wrap:pretty}
+@media(max-width:480px){
+  .giftPanel{padding:22px 18px 20px}
+  .giftClose{top:10px;right:8px}
+  .giftPanel .giftLabel{font-size:10px;letter-spacing:.05em;gap:7px}
+  #orderIntro,.giftMessage p{font-size:17px}
+  .giftMessage{margin:15px 0;padding:12px 13px 4px}
+  .giftDialog .button{padding:13px 14px;gap:9px}
+}
+@media(min-width:2040px){
+  .giftImage{max-width:1020px;right:max(0px,(100% - 2040px)/2);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 88%,transparent)}
+}
+@media(min-width:901px) and (max-width:1200px){
+  .giftCertificate{padding-inline:4vw;padding-block:52px}
+  .giftCopy{width:53%}
+  .giftImage{width:49%;height:auto;mask-image:linear-gradient(90deg,transparent,#000 18%),linear-gradient(0deg,transparent,#000 14%);mask-composite:intersect}
+  .giftOffer{gap:18px}
+  .giftOffer .button{padding:14px 18px;font-size:15px;gap:9px}
+}
+@media(max-width:900px){
+  .giftCertificate{padding:0 0 44px}
+  .giftImage{position:relative;display:block;width:100%;height:min(82vw,500px);object-position:center 43%;mask-image:linear-gradient(to top,transparent,#000 18%)}
+  .giftCopy{width:min(100%,640px);margin:0 auto;padding:6px 24px 0}
+  .giftCertificate h2{font-size:clamp(32px,7.5vw,47px);margin-bottom:21px}
+  .giftLabel{margin-bottom:16px;letter-spacing:.12em;gap:9px}
+  .giftLabel::before{width:21px;height:21px}
+  .giftStory{max-width:none}
+  .giftOffer{width:100%;gap:18px 26px}
+}
+@media(max-width:600px){
+  .giftAnnouncement{gap:13px;font-size:16px;min-height:62px}
+  .giftAnnouncement span span{display:block;border:0;padding:0;margin:3px 0 0;font-size:15px}
+  .giftAnnouncement + .hero{min-height:calc(100svh - 62px)}
+  .giftOffer .button{width:100%}
+  .giftPrice{display:flex;align-items:baseline;flex-wrap:wrap;width:100%;gap:6px}
+  .giftPrice span{margin:0 auto 0 0}
+  .giftPrice del{margin-right:2px;font-size:18px}
+}
+@media(max-width:370px){.giftPrice span{width:100%}.giftAnnouncement{padding-inline:10px}}
+
 /* Равные поля у первых трёх пунктов меню на телефоне. */
 @media(max-width:600px){nav,nav.open{padding-inline:20px}nav>a{flex-shrink:0}nav>a:first-child{flex-basis:calc(32% - 2.56px);padding-inline:0}nav>a.navCta{flex-basis:calc(44% - 3.52px);padding-inline:4px;text-align:center}nav>a.navPrice{flex-basis:calc(24% - 1.92px);padding-inline:4px;margin-right:20px;text-align:center}}
 @media(max-width:370px){nav>a:first-child{flex-basis:calc(31% - 2.48px);white-space:normal}nav>a.navCta{flex-basis:calc(42% - 3.36px);white-space:normal}nav>a.navPrice{flex-basis:calc(27% - 2.16px);padding-inline:3px}}

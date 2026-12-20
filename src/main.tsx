@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ArrowRight, Menu, X, ChevronRight, ChevronDown, Send, MessageCircle, Phone, Copy, Check, ShieldCheck, Scale, Users, Brain, BriefcaseBusiness, MapPin, Mail} from 'lucide-react';
+import {ArrowRight, ArrowDown, Gift, Menu, X, ChevronRight, ChevronDown, Send, MessageCircle, Phone, Copy, Check, ShieldCheck, Scale, Users, Brain, BriefcaseBusiness, MapPin, Mail} from 'lucide-react';
 import './styles.css';
 import {firstMeetingPost, type ArticleSection} from './firstMeetingPost';
 import {impostorPost} from './impostorPost';
@@ -127,7 +127,7 @@ function HolidayLights(){
   </svg>;
 }
 
-function PersonalPricing(){
+function useNewYearOffer(){
   const [onSale, setOnSale] = useState(() => Date.now() < newYearOfferEnd);
   useEffect(() => {
     if (!onSale) return;
@@ -144,11 +144,99 @@ function PersonalPricing(){
     checkEnd();
     return () => window.clearTimeout(timer);
   }, [onSale]);
+  return onSale;
+}
 
+const rubles = (amount: number) => amount.toLocaleString('ru-RU') + '\u00a0₽';
+const giftPrice = rubles(7000);
+const bookingTelegram = 'https://t.me/Olga_Sergeevna_Borzenkova';
+const giftMessage = `Здравствуйте, Ольга! Хочу оформить подарочный сертификат на 3 сессии терапии за ${giftPrice}.`;
+
+function GiftAnnouncement(){
+  return <a className="giftAnnouncement" href="#gift">
+    <Gift size={21} strokeWidth={1.5} aria-hidden="true"/>
+    <span>Новогодний сертификат <span>3 сессии терапии за {giftPrice}</span></span>
+    <ArrowDown size={18} aria-hidden="true"/>
+  </a>;
+}
+
+function useCopyText(text: string){
+  const [status, setStatus] = useState<'idle' | 'copied' | 'manual'>('idle');
+  async function copy(){
+    try {
+      await navigator.clipboard.writeText(text);
+      setStatus('copied');
+    } catch {
+      setStatus('manual');
+    }
+  }
+  return {status, copy, reset: () => setStatus('idle')};
+}
+
+function GiftOrder({onClose}: {onClose: () => void}){
+  const dialog = React.useRef<HTMLDialogElement>(null);
+  const message = useCopyText(giftMessage);
+  useEffect(() => { dialog.current?.showModal(); }, []);
+
+  return <dialog className="giftDialog" ref={dialog} aria-labelledby="orderTitle" aria-describedby="orderIntro"
+    onClose={onClose} onClick={event => {
+      if (event.target === event.currentTarget) event.currentTarget.close();
+    }}>
+    <div className="giftPanel">
+      <button type="button" className="giftClose" aria-label="Закрыть" onClick={() => dialog.current?.close()}><X size={21}/></button>
+      <p className="giftLabel">3 сессии терапии · {giftPrice}</p>
+      <h3 id="orderTitle">Оформить сертификат</h3>
+      <p id="orderIntro">Напишите мне в MAX или Telegram. В переписке договоримся, как оплатить и получить сертификат.</p>
+      <div className="giftMessage">
+        <p>{giftMessage}</p>
+        <button type="button" onClick={message.copy} onBlur={message.reset}>
+          {message.status === 'copied' ? <Check size={16} aria-hidden="true"/> : <Copy size={16} aria-hidden="true"/>}
+          <span aria-live="polite">{message.status === 'copied' ? 'Текст скопирован' : 'Скопировать текст'}</span>
+        </button>
+        {message.status === 'manual' && <p role="status">Выделите и скопируйте текст вручную.</p>}
+      </div>
+      <a className="giftTelegram button" href={`${bookingTelegram}?text=${encodeURIComponent(giftMessage)}`} target="_blank" rel="noreferrer">
+        <Send size={18} aria-hidden="true"/>Написать в Telegram<ArrowRight size={18} aria-hidden="true"/>
+      </a>
+      <MaxBooking/>
+      <p className="giftHint">В Telegram откроется черновик. В MAX можно вставить текст из этого окна. Отправьте сообщение в чате.</p>
+    </div>
+  </dialog>;
+}
+
+function GiftCertificate(){
+  const [ordering, setOrdering] = useState(false);
+  return <section className="giftCertificate" id="gift" aria-labelledby="giftTitle">
+    <img className="giftImage" src={asset('new-year-gift.webp')} width="1254" height="1254" alt="Открытка «Для тебя» в тёмно-зелёном конверте с медной лентой и еловой веточкой" />
+    <div className="giftCopy">
+      <p className="giftLabel">Новогодний подарочный сертификат</p>
+      <h2 id="giftTitle">Подарите тому, кто вам дорог,<br/> <em>шанс начать новую жизнь</em></h2>
+      <div className="giftStory">
+        <p>Возможно, ответ на вопрос «Что тебе подарить на Новый год?» вы услышали ещё летом.</p>
+        <blockquote>«Я давно хочу к психологу, но всё откладываю…»</blockquote>
+        <p>Иногда события, которые давно остались в прошлом, продолжают управлять нашей сегодняшней жизнью.</p>
+        <p>Терапия помогает переработать болезненный опыт, чтобы прошлое меньше влияло на настоящее.</p>
+      </div>
+      <div className="giftOffer">
+        <div className="giftPrice">
+          <span>3 сессии терапии</span>
+          <del aria-label="Обычная стоимость трёх сессий">{rubles(3 * singleSession.regular)}</del>{' '}
+          <strong>{giftPrice}</strong>
+        </div>
+        <button type="button" className="button" aria-haspopup="dialog" onClick={() => setOrdering(true)}>
+          <Gift size={19} strokeWidth={1.6} aria-hidden="true"/>Подарить сертификат
+        </button>
+      </div>
+      {ordering && <GiftOrder onClose={() => setOrdering(false)}/>}
+    </div>
+  </section>;
+}
+
+function PersonalPricing({onSale}: {onSale: boolean}){
   function price({regular, discounted}: typeof singleSession, count = 1){
-    const rubles = (amount: number) => (amount * count).toLocaleString('ru-RU') + '\u00a0₽';
-    if (!onSale) return rubles(regular);
-    return <><del aria-label={`Прежняя цена ${rubles(regular)}`}>{rubles(regular)}</del> {rubles(discounted)}</>;
+    const regularPrice = rubles(regular * count);
+    if (!onSale) return regularPrice;
+    return <><del aria-label={`Прежняя цена ${regularPrice}`}>{regularPrice}</del> {rubles(discounted * count)}</>;
   }
 
   return <article className="pricingCard pricingPersonal">
@@ -176,18 +264,10 @@ const bookingNumber = '(904) 126-30-02';
 const bookingPhone = '+7' + bookingNumber.replace(/\D/g, '');
 
 function MaxBooking(){
-  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'manual'>('idle');
-  async function copyNumber(){
-    try {
-      await navigator.clipboard.writeText(bookingPhone);
-      setCopyStatus('copied');
-    } catch {
-      setCopyStatus('manual');
-    }
-  }
+  const phone = useCopyText(bookingPhone);
 
   return <details className="maxBooking" onToggle={event => {
-    if (!event.currentTarget.open) setCopyStatus('idle');
+    if (!event.currentTarget.open) phone.reset();
   }}>
     <summary className="button ivory">
       <MessageCircle size={18} aria-hidden="true"/>Написать в MAX<ChevronDown size={18} aria-hidden="true"/>
@@ -195,12 +275,12 @@ function MaxBooking(){
     <div className="maxInstructions">
       <div className="maxNumber">
         <strong>+7 {bookingNumber}</strong>
-        <button type="button" onClick={copyNumber}>
-          {copyStatus === 'copied' ? <Check size={16} aria-hidden="true"/> : <Copy size={16} aria-hidden="true"/>}
-          <span aria-live="polite">{copyStatus === 'copied' ? 'Скопировано' : 'Скопировать'}</span>
+        <button type="button" onClick={phone.copy} onBlur={phone.reset}>
+          {phone.status === 'copied' ? <Check size={16} aria-hidden="true"/> : <Copy size={16} aria-hidden="true"/>}
+          <span aria-live="polite">{phone.status === 'copied' ? 'Скопировано' : 'Скопировать'}</span>
         </button>
       </div>
-      {copyStatus === 'manual' && <p role="status">Скопируйте номер вручную или введите его в MAX.</p>}
+      {phone.status === 'manual' && <p role="status">Скопируйте номер вручную или введите его в MAX.</p>}
       <p>В MAX откройте «Чаты», вставьте мой номер в поиск и нажмите «Найти по номеру». В открывшемся чате напишите мне.</p>
       <a href="https://web.max.ru/" target="_blank" rel="noreferrer">Открыть веб-версию MAX <ArrowRight size={16} aria-hidden="true"/></a>
     </div>
@@ -210,7 +290,12 @@ function MaxBooking(){
 function Logo(){return <a className="logo" href="#top"><span>ОЛЬГА</span><small>БОРЗЕНКОВА</small></a>}
 function Header(){const [open,setOpen]=useState(false);return <header><div className="headerBrand"><Logo/><span className="headerRole">Кризисный консультант с высшим юридическим и психологическим образованием<span className="headerFormat">Очно в Иркутске · Онлайн из любой точки мира</span></span></div><button className="menuButton" aria-label="Меню" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><nav className={open?'open':''} onClick={()=>setOpen(false)}><a href="#socials">Социальные сети</a><a className="navCta" href="#contact">Записаться на встречу</a><a className="navPrice" href="#pricing">Стоимость</a><a href="#documents">Документы</a><a href="#office">Адрес</a></nav></header>}
 
-function Home(){return <><div id="top"/><section className="hero"><Header/><div className="heroShade"/><div className="heroCopy"><p className="eyebrow light">ЧЕЛОВЕК · СИСТЕМА · ПРАВО</p><h1 className="heroPromise">Я буду держать тебя за руку,<br/><span>пока твой привычный мир разваливается на части,</span></h1><p className="heroPromiseContinuation">помогая вернуть ясность, найти опору, принять решение и сделать следующий шаг.</p><div className="heroActions"><a className="button copper" href="#personal">Личные вопросы <ArrowRight size={18}/></a><a className="button outline" href="#business">Бизнес <ArrowRight size={18}/></a><a className="button outline" href="#psychologist-law">Юрист для психологов <ArrowRight size={18}/></a></div></div></section>
+function Home(){
+  const onSale = useNewYearOffer();
+  return <><div id="top"/>
+{onSale && <GiftAnnouncement/>}
+<section className="hero"><Header/><div className="heroShade"/><div className="heroCopy"><p className="eyebrow light">ЧЕЛОВЕК · СИСТЕМА · ПРАВО</p><h1 className="heroPromise">Я буду держать тебя за руку,<br/><span>пока твой привычный мир разваливается на части,</span></h1><p className="heroPromiseContinuation">помогая вернуть ясность, найти опору, принять решение и сделать следующий шаг.</p><div className="heroActions"><a className="button copper" href="#personal">Личные вопросы <ArrowRight size={18}/></a><a className="button outline" href="#business">Бизнес <ArrowRight size={18}/></a><a className="button outline" href="#psychologist-law">Юрист для психологов <ArrowRight size={18}/></a></div></div></section>
+{onSale && <GiftCertificate/>}
 <main>
 <section className="about aboutFacts" id="about">
 <div className="sectionHead"><h2>Обо мне в фактах</h2></div>
@@ -241,7 +326,7 @@ function Home(){return <><div id="top"/><section className="hero"><Header/><div 
 <section className="pricing" id="pricing">
 <div className="sectionHead"><p className="eyebrow">СТОИМОСТЬ УСЛУГ</p><h2>Форматы и стоимость</h2></div>
 <div className="pricingGrid">
-<PersonalPricing/>
+<PersonalPricing onSale={onSale}/>
 <article className="pricingCard pricingLegal"><h3>Юрист для психологов</h3><dl className="pricingOptions"><div><dt>Консультация</dt><dd>5 000 ₽</dd></div><div><dt>Пакет документов</dt><dd>20 000 ₽</dd></div></dl><a className="pricingCta" href="#contact">Обсудить задачу <ArrowRight size={17}/></a></article>
 <article className="pricingCard pricingBusiness"><h3>Бизнес</h3><p className="pricingDetails">Пять направлений работы — выберите блок, чтобы посмотреть стоимость услуг. Окончательная стоимость проектов определяется после обсуждения задачи, числа участников и объёма работы.</p><div className="businessServices">{businessServiceGroups.map((group,i)=><details className="businessServiceGroup" key={group.title}><summary><span className="businessGroupNumber">0{i+1}</span><span className="businessGroupTitle">{group.title}</span><span className="businessGroupCount">{group.services.length} услуг</span><ChevronRight className="businessGroupChevron" size={24}/></summary><div className="businessGroupContent"><dl className="businessPriceList">{group.services.map(service=><div key={service.title}><dt>{service.title}{service.title==='Ассессмент-центр'&&' (оценка рабочих и управленческих компетенций с помощью деловых заданий, моделирования рабочих ситуаций и наблюдения экспертов)'}</dt><dd>{service.price}</dd></div>)}</dl><p className="businessPriceNote">{businessPricingNotes[i]}</p><a className="businessGroupCta" href="#contact">Обсудить задачу<ArrowRight size={18}/></a></div></details>)}</div></article>
 </div></section>
@@ -251,7 +336,7 @@ function Home(){return <><div id="top"/><section className="hero"><Header/><div 
 <section className="contact" id="contact">
   <div className="contactIntro"><p className="eyebrow light">ПЕРВЫЙ ШАГ</p><h2>Записаться<br/>на встречу.</h2><p>Напишите мне или позвоните и коротко опишите ситуацию. На встрече мы рассмотрим её в трёх измерениях: человек, система и право — и определим понятный следующий шаг.</p></div>
   <div className="contactActions">
-    <a className="button ivory" href="https://t.me/Olga_Sergeevna_Borzenkova" target="_blank" rel="noreferrer"><Send size={18} aria-hidden="true"/>Написать в Telegram</a>
+    <a className="button ivory" href={bookingTelegram} target="_blank" rel="noreferrer"><Send size={18} aria-hidden="true"/>Написать в Telegram</a>
     <MaxBooking/>
     <a className="button ivory" href={`tel:${bookingPhone}`}><Phone size={18} aria-hidden="true"/>Позвонить <span>8 {bookingNumber}</span></a>
   </div>
