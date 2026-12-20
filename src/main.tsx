@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ArrowRight, Menu, X, ChevronRight, Send, Phone, ShieldCheck, Scale, Users, Brain, BriefcaseBusiness, MapPin, Mail} from 'lucide-react';
+import {ArrowRight, Menu, X, ChevronRight, ChevronDown, Send, MessageCircle, Phone, Copy, Check, ShieldCheck, Scale, Users, Brain, BriefcaseBusiness, MapPin, Mail} from 'lucide-react';
 import './styles.css';
 import {firstMeetingPost, type ArticleSection} from './firstMeetingPost';
 import {impostorPost} from './impostorPost';
@@ -172,6 +172,41 @@ function PersonalPricing(){
   </article>
 }
 
+const bookingNumber = '(904) 126-30-02';
+const bookingPhone = '+7' + bookingNumber.replace(/\D/g, '');
+
+function MaxBooking(){
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'manual'>('idle');
+  async function copyNumber(){
+    try {
+      await navigator.clipboard.writeText(bookingPhone);
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('manual');
+    }
+  }
+
+  return <details className="maxBooking" onToggle={event => {
+    if (!event.currentTarget.open) setCopyStatus('idle');
+  }}>
+    <summary className="button ivory">
+      <MessageCircle size={18} aria-hidden="true"/>Написать в MAX<ChevronDown size={18} aria-hidden="true"/>
+    </summary>
+    <div className="maxInstructions">
+      <div className="maxNumber">
+        <strong>+7 {bookingNumber}</strong>
+        <button type="button" onClick={copyNumber}>
+          {copyStatus === 'copied' ? <Check size={16} aria-hidden="true"/> : <Copy size={16} aria-hidden="true"/>}
+          <span aria-live="polite">{copyStatus === 'copied' ? 'Скопировано' : 'Скопировать'}</span>
+        </button>
+      </div>
+      {copyStatus === 'manual' && <p role="status">Скопируйте номер вручную или введите его в MAX.</p>}
+      <p>В MAX откройте «Чаты», вставьте мой номер в поиск и нажмите «Найти по номеру». В открывшемся чате напишите мне.</p>
+      <a href="https://web.max.ru/" target="_blank" rel="noreferrer">Открыть веб-версию MAX <ArrowRight size={16} aria-hidden="true"/></a>
+    </div>
+  </details>;
+}
+
 function Logo(){return <a className="logo" href="#top"><span>ОЛЬГА</span><small>БОРЗЕНКОВА</small></a>}
 function Header(){const [open,setOpen]=useState(false);return <header><div className="headerBrand"><Logo/><span className="headerRole">Кризисный консультант с высшим юридическим и психологическим образованием<span className="headerFormat">Очно в Иркутске · Онлайн из любой точки мира</span></span></div><button className="menuButton" aria-label="Меню" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><nav className={open?'open':''} onClick={()=>setOpen(false)}><a href="#socials">Социальные сети</a><a className="navCta" href="#contact">Записаться на встречу</a><a className="navPrice" href="#pricing">Стоимость</a><a href="#documents">Документы</a><a href="#office">Адрес</a></nav></header>}
 
@@ -217,7 +252,8 @@ function Home(){return <><div id="top"/><section className="hero"><Header/><div 
   <div className="contactIntro"><p className="eyebrow light">ПЕРВЫЙ ШАГ</p><h2>Записаться<br/>на встречу.</h2><p>Напишите мне или позвоните и коротко опишите ситуацию. На встрече мы рассмотрим её в трёх измерениях: человек, система и право — и определим понятный следующий шаг.</p></div>
   <div className="contactActions">
     <a className="button ivory" href="https://t.me/Olga_Sergeevna_Borzenkova" target="_blank" rel="noreferrer"><Send size={18} aria-hidden="true"/>Написать в Telegram</a>
-    <a className="button ivory" href="tel:+79041263002"><Phone size={18} aria-hidden="true"/>Позвонить <span>8 (904) 126-30-02</span></a>
+    <MaxBooking/>
+    <a className="button ivory" href={`tel:${bookingPhone}`}><Phone size={18} aria-hidden="true"/>Позвонить <span>8 {bookingNumber}</span></a>
   </div>
 </section>
 <section className="office" id="office"><div className="officeTitle"><p className="eyebrow">ЛИЧНАЯ ВСТРЕЧА</p><h2>Пространство для<br/><em>важного разговора.</em></h2><p>г. Иркутск, ул. Горная, 24<br/>бизнес-центр «Зеркальный», 8 этаж, офис 804</p><img className="officePhoto" src={asset('olga-office.webp')} alt="Ольга Борзенкова у офиса"/></div><div className="officeMap"><MapPin size={34}/><h3>Как меня найти</h3><p>Постройте маршрут в удобном приложении.</p><div><a href="https://yandex.ru/maps/?text=%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D0%BE%D1%80%D0%BD%D0%B0%D1%8F%2C%2024" target="_blank" rel="noreferrer">Открыть в Яндекс Картах <ArrowRight size={16}/></a><a href="https://2gis.ru/irkutsk/search/%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D0%BE%D1%80%D0%BD%D0%B0%D1%8F%2024" target="_blank" rel="noreferrer">Открыть в 2ГИС <ArrowRight size={16}/></a></div></div></section>
