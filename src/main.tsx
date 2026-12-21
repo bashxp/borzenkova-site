@@ -189,7 +189,7 @@ function GiftOrder({onClose}: {onClose: () => void}){
       <p id="orderIntro">Напишите мне в MAX или Telegram. В переписке договоримся, как оплатить и получить сертификат.</p>
       <div className="giftMessage">
         <p>{giftMessage}</p>
-        <button type="button" onClick={message.copy} onBlur={message.reset}>
+        <button type="button" onClick={message.copy} onBlur={message.status === 'copied' ? message.reset : undefined}>
           {message.status === 'copied' ? <Check size={16} aria-hidden="true"/> : <Copy size={16} aria-hidden="true"/>}
           <span aria-live="polite">{message.status === 'copied' ? 'Текст скопирован' : 'Скопировать текст'}</span>
         </button>
@@ -275,7 +275,7 @@ function MaxBooking(){
     <div className="maxInstructions">
       <div className="maxNumber">
         <strong>+7 {bookingNumber}</strong>
-        <button type="button" onClick={phone.copy} onBlur={phone.reset}>
+        <button type="button" onClick={phone.copy} onBlur={phone.status === 'copied' ? phone.reset : undefined}>
           {phone.status === 'copied' ? <Check size={16} aria-hidden="true"/> : <Copy size={16} aria-hidden="true"/>}
           <span aria-live="polite">{phone.status === 'copied' ? 'Скопировано' : 'Скопировать'}</span>
         </button>
@@ -315,7 +315,6 @@ function Home(){
 <div className="aboutFact"><p><strong>Победитель городских соревнований по смешанным единоборствам</strong> — знаю, что иногда для движения вперёд нужна не только голова, но и характер.</p></div>
 <div className="aboutFact"><p><strong>Лучший молодой писатель года России</strong> — умею придавать форму тому, что трудно выразить словами.</p></div>
 </div>
-<div className="aboutClosing"><p><strong>И ещё один факт: я не боюсь сложных поворотов — ни в жизни, ни в бизнесе.</strong></p><p>Когда привычный мир разваливается, я не обещаю собрать его за тебя.</p><p><strong>Я помогу тебе собрать себя — и уже из этого места решить, что делать дальше.</strong></p></div>
 </section>
 <section className="statement" id="approach"><p className="eyebrow">ГЛАВНЫЙ ПРИНЦИП</p><h2>У каждой сложной ситуации<br/><em>три измерения.</em></h2><p>Каждый личный выбор всегда затрагивает жизнь самого человека, систему, в которой он существует, и имеет правовые последствия. Я помогаю увидеть все три измерения проблемы и собрать решение, которое можно реализовать.</p><div className="triad"><div><span>01</span><h3>Человек</h3><p>Его чувства, мотивы, потребности и способность выполнить решение.</p></div><div><span>02</span><h3>Система</h3><p>Семья, бизнес, общество и государство: связи, роли и последствия для других людей.</p></div><div><span>03</span><h3>Право</h3><p>Юридические риски, обязанности, границы и действия, необходимые для реализации решения.</p></div></div></section>
 <section className="directions"><div className="sectionHead"><p className="eyebrow">ТРИ НАПРАВЛЕНИЯ РАБОТЫ</p><h2>С чем вы хотите<br/><em>разобраться?</em></h2><p>Какой бы путь вы ни выбрали, мы будем смотреть на ситуацию целиком: что происходит с человеком, как устроена окружающая его система и какие правовые последствия может иметь решение.</p></div><div className="directionGrid"><a href="#personal" className="directionCard personalDirection"><span>01</span><h3>Личные вопросы</h3><p>Человек, его отношения и жизненные решения — с учётом интересов семьи, работы и возможных последствий.</p><b>Посмотреть ситуации <ArrowRight size={17}/></b></a><a href="#business" className="directionCard businessDirection"><span>02</span><h3>Бизнес</h3><p>Собственник, команда и компания — с учётом человеческих мотивов, бизнес-процессов и требований законодательства.</p><b>Посмотреть ситуации <ArrowRight size={17}/></b></a><a href="#psychologist-law" className="directionCard legalDirection"><span>03</span><h3>Юрист для психологов</h3><p>Создание юридически защищённой системы частной практики с учётом прав и законных интересов психолога и клиента.</p><b>Посмотреть ситуации <ArrowRight size={17}/></b></a></div></section>
