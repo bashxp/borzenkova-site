@@ -119,15 +119,16 @@ footer{grid-template-columns:1fr auto}
 .heroPromiseContinuation{max-width:20em;font-size:clamp(16px,1.35vw,18px);line-height:1.4;text-wrap:balance;color:rgba(255,255,255,.9);margin-bottom:18px}
 @media(max-width:800px){.hero:has(.heroPromise) .heroCopy{width:100%;padding:175px 0 45px}.hero h1.heroPromise{font-size:clamp(37px,8vw,54px);max-width:580px;letter-spacing:-.025em}.heroPromiseContinuation{font-size:clamp(14px,4.4vw,16px)}}
 /* Факты об Ольге сразу после первого экрана */
-.aboutFacts{position:relative;isolation:isolate;overflow:hidden;display:block;padding:64px max(6vw,28px);background:var(--ivory)}
-.aboutFacts::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;right:-10vw;height:100%;aspect-ratio:3/4;background:url('/assets/olga-about.webp') center/cover no-repeat;mask-image:linear-gradient(90deg,transparent 0%,#000 28%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 78%,transparent 100%);mask-composite:intersect}
-.aboutFacts>.sectionHead,.aboutFacts>.factsGrid{width:min(680px,64%);max-width:none}
+.aboutFacts{display:block;padding:64px max(6vw,28px);background:var(--ivory)}
+.aboutFacts>.sectionHead,.aboutFacts>.factsGrid{max-width:1040px;margin-inline:auto}
 .aboutFacts h2{font-size:clamp(34px,4vw,52px);margin-bottom:26px}
-.factsGrid{columns:2;column-gap:22px}.aboutFact{break-inside:avoid;margin-bottom:7px}
-.aboutFact h3{font-size:16px;line-height:1.22;color:var(--petrol);margin:0}
-.aboutFact p{font-size:16px;line-height:1.22;color:var(--graphite);margin:0}
+.factsGrid{columns:2;column-gap:clamp(28px,5vw,64px)}
+.aboutFact{break-inside:avoid;margin-bottom:12px}
+.aboutFact h3,.aboutFact p{font-size:clamp(16px,1.4vw,18px);line-height:1.35;margin:0}
+.aboutFact h3{color:var(--petrol)}
+.aboutFact p{color:var(--graphite)}
 .aboutFact strong{color:var(--petrol)}
-@media(max-width:800px){.aboutFacts{padding:360px 24px 44px}.aboutFacts::before{right:0;width:100%;height:360px;aspect-ratio:auto;background-size:100% auto;background-position:center top;mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0px,#000 24px,#000 230px,transparent 360px)}.aboutFacts>.sectionHead,.aboutFacts>.factsGrid{width:100%}.aboutFacts h2{margin-bottom:22px}.factsGrid{column-gap:20px}}
+@media(max-width:800px){.aboutFacts{padding:44px 24px}.aboutFacts h2{margin-bottom:22px}.factsGrid{column-gap:20px}}
 @media(max-width:540px){.factsGrid{columns:1}}
 
 /* Читаемый текст и чёткое фото на терракотовом фоне */
@@ -257,8 +258,24 @@ nav a.navPrice:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(max-width:800px){.personalServices .servicePhotoBackground .sectionInsetPhoto.wideCrop{mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,#000 0%,#000 84%,transparent 100%);mask-composite:intersect}}
 
 /* Более мягкое растворение фотографии в фоне раздела бизнеса. */
-.situations .servicePhotoBackground .sectionInsetPhoto{mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 7%,rgba(0,0,0,.4) 16%,rgba(0,0,0,.85) 24%,#000 30%,#000 90%,rgba(0,0,0,.7) 95%,transparent 100%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,.15) 5%,rgba(0,0,0,.75) 12%,#000 18%,#000 76%,rgba(0,0,0,.85) 84%,rgba(0,0,0,.3) 94%,transparent 100%)}
-@media(max-width:800px){.situations .servicePhotoBackground .sectionInsetPhoto{mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 3%,rgba(0,0,0,.75) 9%,#000 14%,#000 86%,rgba(0,0,0,.75) 91%,rgba(0,0,0,.15) 97%,transparent 100%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,.15) 3%,rgba(0,0,0,.75) 9%,#000 14%,#000 65%,rgba(0,0,0,.85) 76%,rgba(0,0,0,.3) 92%,transparent 100%)}}
+.situations .servicePhotoBackground .sectionInsetPhoto{
+  object-position:center top;
+  mask-image:
+    linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 7%,rgba(0,0,0,.4) 16%,rgba(0,0,0,.85) 24%,#000 30%,#000 76%,rgba(0,0,0,.9) 81%,rgba(0,0,0,.52) 89%,rgba(0,0,0,.1) 96%,transparent 100%),
+    linear-gradient(180deg,transparent 0%,rgba(0,0,0,.3) 2%,rgba(0,0,0,.9) 5%,#000 8%,#000 76%,rgba(0,0,0,.85) 84%,rgba(0,0,0,.3) 94%,transparent 100%);
+}
+@media(min-width:801px){
+  .situations .servicePhotoBackground{max-width:1240px;margin-inline:auto;padding-inline:0}
+  .situations .servicePhotoBackground .sectionHead{max-width:660px}
+  .situations .servicePhotoBackground .sectionInsetPhoto{max-width:48%;object-fit:cover;object-position:55% top}
+}
+@media(max-width:800px){
+  .situations .servicePhotoBackground .sectionInsetPhoto{
+    mask-image:
+      linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 4%,rgba(0,0,0,.75) 12%,#000 18%,#000 82%,rgba(0,0,0,.75) 88%,rgba(0,0,0,.15) 96%,transparent 100%),
+      linear-gradient(180deg,transparent 0%,rgba(0,0,0,.15) 2%,rgba(0,0,0,.8) 5%,#000 9%,#000 65%,rgba(0,0,0,.85) 76%,rgba(0,0,0,.3) 92%,transparent 100%);
+  }
+}
 
 /* Портрет в разделе «Юрист для психологов» */
 @media(min-width:801px){
